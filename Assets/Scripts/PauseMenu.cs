@@ -15,6 +15,8 @@ public class PauseMenu : MonoBehaviour
     void Start()
     {
         _panel.SetActive(false);
+        _continue.SetActive(false);
+        _Exit.SetActive(false);
     }
      public void ExitPlay()
      {
@@ -27,13 +29,12 @@ public class PauseMenu : MonoBehaviour
          _paused = context.performed;
      }
  
-     public bool SwitchPause()
+     public void SwitchPause()
      {
          _paused = !_paused;
          _panel.SetActive(_paused);
          _continue.SetActive(_paused);
          _Exit.SetActive(_paused);
          Time.timeScale = _paused ? 0 : 1;
-         return _paused;
      }
 }
