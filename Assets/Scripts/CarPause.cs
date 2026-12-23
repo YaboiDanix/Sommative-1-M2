@@ -6,7 +6,6 @@ public class CarPause : MonoBehaviour
 {
     [SerializeField] private PauseMenu pauseMenu;
     public PlayerInput playerInput;
-    private bool _paused = false;
     private void Start()
     {
         playerInput.SwitchCurrentActionMap("Game");
@@ -14,20 +13,24 @@ public class CarPause : MonoBehaviour
         
     }
 
+    
+
+
     public void OnPause(InputAction.CallbackContext context)
     {
         if (pauseMenu && context.canceled)
         {
-            pauseMenu.SwitchPause();
-            _paused = !_paused;
-            if (_paused)
+            pauseMenu.SwitchPause(playerInput);
+            if (pauseMenu.PauseState())
             {
                 playerInput.SwitchCurrentActionMap("Ui");
                 Debug.Log("UI action map");
             }
-           if (!_paused)
-           {
-               playerInput.SwitchCurrentActionMap("Game");
+
+
+            if (!pauseMenu.PauseState())
+            {
+                playerInput.SwitchCurrentActionMap("Game");
                 Debug.Log("Game action map");
             }
         }

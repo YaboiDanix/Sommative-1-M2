@@ -21,6 +21,7 @@ public class PhysicsMovement : MonoBehaviour
     [SerializeField] private float _brakeforce = -15;
     [SerializeField] private float _rotationspeed = 5;
     [SerializeField] private float _maxspeed = 75f;
+    [SerializeField] private PauseMenu pauseMenu;
 
 
 
@@ -49,8 +50,6 @@ public class PhysicsMovement : MonoBehaviour
         { 
             body.AddTorque(Vector3.up * _turndirection, ForceMode.VelocityChange);
         }
-           
-        
     }
 
     public void OnAccelerate(InputAction.CallbackContext context)
